@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visitor-facing copy lives in `src/content/en.ts` and `src/content/fr.ts` (same shape, `Dict`); components read it with `useT()`. Why: the site is bilingual and copy must never be hard-coded in one language.
+- The visitor's language is a cookie read by the root route loader (`src/lib/lang.functions.ts`), so pages are server-rendered in the right language. Why: no hydration mismatch, localized head().
+- Service identity (slug, route colour, photo) lives in `src/content/site.ts`; set `--route` on a wrapper and use `bg-route`/`border-route`. Why: one source for the five route colours.
+- Animation: Motion (`motion/react`) for interactive/stateful motion; CSS keyframes in `src/styles.css` for entrance, SVG line drawing and the preloader so content renders without JS. No other animation library.

@@ -70,87 +70,361 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-mint: var(--mint);
+  --color-leaf: var(--leaf);
+  --color-paper: var(--paper);
+  --color-success: var(--success);
+  --color-route: var(--route);
+  --color-kraft: var(--kraft);
+  --color-manila: var(--manila);
+  --color-silver: var(--silver);
+  --color-whatsapp: var(--whatsapp);
+  --color-route-travel: var(--route-travel);
+  --color-route-logistics: var(--route-logistics);
+  --color-route-finance: var(--route-finance);
+  --color-route-telecom: var(--route-telecom);
+  --color-route-recruitment: var(--route-recruitment);
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --shadow-raised: var(--sh-raised);
+  --shadow-paper: var(--sh-paper);
+  --shadow-recessed: var(--sh-recessed);
 }
 
+/* SINAPI tokens — derived from the logo: deep forest pill, emerald lettering, mint band, olive leaf.
+   Light comes from the top-left on every shadow. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --radius: 0.5rem;
+  --paper: oklch(0.972 0.009 150);
+  --background: var(--paper);
+  --foreground: oklch(0.23 0.045 172);
+  --card: oklch(0.992 0.004 150);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.42 0.085 172);
+  --primary-foreground: oklch(0.985 0.006 150);
+  --secondary: oklch(0.935 0.018 165);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.012 160);
+  --muted-foreground: oklch(0.43 0.03 172);
+  --accent: oklch(0.9 0.05 120);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.5 0.17 27);
+  --destructive-foreground: oklch(0.985 0.006 150);
+  --success: oklch(0.45 0.11 155);
+  --border: oklch(0.88 0.018 165);
+  --input: oklch(0.82 0.022 165);
+  --ring: oklch(0.55 0.1 172);
+  --deep: oklch(0.25 0.05 172);
+  --deep-foreground: oklch(0.955 0.015 160);
+  --mint: oklch(0.63 0.1 172);
+  --leaf: oklch(0.74 0.15 115);
+  --route-travel: oklch(0.56 0.1 220);
+  --route-logistics: oklch(0.62 0.12 70);
+  --route-finance: oklch(0.5 0.1 165);
+  --route-telecom: oklch(0.63 0.13 125);
+  --route-recruitment: oklch(0.56 0.12 35);
+  --route: var(--primary);
+  --kraft: oklch(0.82 0.055 80);
+  --manila: oklch(0.88 0.07 92);
+  --silver: oklch(0.8 0.008 200);
+  --whatsapp: oklch(0.48 0.13 152);
+  --sh-raised:
+    inset 0 1px 0 oklch(1 0 0 / 0.28), 0 2px 0 oklch(0.23 0.045 172 / 0.55),
+    0 10px 18px -10px oklch(0.23 0.045 172 / 0.45);
+  --sh-paper:
+    0 1px 0 oklch(1 0 0 / 0.7) inset, 0 1px 1px oklch(0.23 0.045 172 / 0.08),
+    6px 14px 28px -14px oklch(0.23 0.045 172 / 0.3);
+  --sh-recessed:
+    inset 2px 2px 4px oklch(0.23 0.045 172 / 0.13), inset 0 0 0 1px oklch(0.23 0.045 172 / 0.12),
+    0 1px 0 oklch(1 0 0 / 0.8);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
+  html {
+    scroll-padding-top: 6rem;
+  }
   body {
     background-color: var(--color-background);
+    background-image: var(--grain);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---- Tactile surfaces ---- */
+@utility surface-paper {
+  background-color: var(--card);
+  background-image: var(--grain);
+  box-shadow: var(--sh-paper);
+  border: 1px solid oklch(0.23 0.045 172 / 0.1);
+}
+@utility surface-recessed {
+  background-color: oklch(0.955 0.012 160);
+  box-shadow: var(--sh-recessed);
+}
+@utility btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--sh-raised);
+  transition:
+    transform 140ms ease-out,
+    box-shadow 140ms ease-out,
+    background-color 140ms ease-out;
+  &:hover {
+    background-color: oklch(0.38 0.085 172);
+  }
+  &:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 4px oklch(0.23 0.045 172 / 0.45),
+      0 0 0 oklch(0.23 0.045 172 / 0.55);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+@utility btn-paper {
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.9),
+    inset 0 0 0 1px oklch(0.23 0.045 172 / 0.14),
+    0 2px 0 oklch(0.23 0.045 172 / 0.22),
+    0 10px 18px -12px oklch(0.23 0.045 172 / 0.35);
+  &:hover {
+    background-color: oklch(0.975 0.01 160);
+  }
+  &:active {
+    box-shadow:
+      inset 0 2px 4px oklch(0.23 0.045 172 / 0.22),
+      inset 0 0 0 1px oklch(0.23 0.045 172 / 0.14);
+  }
+}
+@utility field-recessed {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: oklch(0.96 0.011 160);
+  box-shadow: var(--sh-recessed);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: box-shadow 160ms ease-out, background-color 160ms ease-out;
+  &::placeholder {
+    color: oklch(0.5 0.03 172);
+  }
+  &:focus {
+    outline: none;
+    background-color: var(--card);
+    box-shadow:
+      inset 2px 2px 4px oklch(0.23 0.045 172 / 0.1),
+      inset 0 0 0 2px var(--ring),
+      0 1px 0 oklch(1 0 0 / 0.8);
+  }
+  &[aria-invalid="true"] {
+    box-shadow:
+      inset 2px 2px 4px oklch(0.23 0.045 172 / 0.1),
+      inset 0 0 0 2px var(--destructive);
+  }
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@utility link-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  background-image: linear-gradient(var(--route), var(--route));
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 100% 2px;
+  transition: background-size 180ms ease-out;
+  &:hover {
+    background-size: 100% 6px;
+  }
+}
+
+/* ---- Motion: entrance (hero), line drawing, preloader ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pre-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes pre-down {
+  to {
+    transform: translateY(101%);
+  }
+}
+@keyframes pre-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+@keyframes pre-gone {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes pre-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(24px);
+  }
+}
+
+.enter {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-fade {
+  animation: fade 300ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+.route-draw {
+  stroke-dasharray: 1;
+  animation: draw 520ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+html[data-pre="run"] .enter,
+html[data-pre="run"] .enter-fade,
+html[data-pre="run"] .route-draw {
+  animation-delay: calc(var(--d, 0ms) + 900ms);
+}
+
+/* Selected scroll reveals: progressive enhancement, content stays visible without support. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+.preloader {
+  display: none;
+}
+html[data-pre="run"] .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  animation: pre-gone 1ms linear 1160ms forwards;
+}
+.preloader-top,
+.preloader-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: var(--deep);
+  background-image: var(--grain);
+}
+.preloader-top {
+  top: 0;
+  box-shadow: 0 1px 0 oklch(1 0 0 / 0.08);
+  animation: pre-up 300ms cubic-bezier(0.6, 0, 0.9, 0.4) 850ms forwards;
+}
+.preloader-bottom {
+  bottom: 0;
+  animation: pre-down 300ms cubic-bezier(0.6, 0, 0.9, 0.4) 850ms forwards;
+}
+.preloader-stage {
+  position: absolute;
+  inset: 0;
+  animation: pre-out 160ms ease-in 760ms forwards;
+}
+.preloader-line {
+  stroke-dasharray: 1;
+  animation: draw 480ms cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+.preloader-mark {
+  animation: pre-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1.2) 380ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .route-draw,
+  .preloader-line {
+    stroke-dasharray: none;
+  }
+  html .preloader {
+    display: none !important;
   }
 }
