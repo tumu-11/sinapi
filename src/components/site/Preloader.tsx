@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import logo from "@/assets/sinapi-logo.png.asset.json";
 import { SERVICES } from "@/content/site";
 
-/** Inline, before first paint: run the intro once per browser session, never with reduced motion. */
-export const PRELOADER_SCRIPT = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('sinapi_intro')){sessionStorage.setItem('sinapi_intro','1');d.setAttribute('data-pre','run')}else{d.setAttribute('data-pre','skip')}}catch(e){}})()`;
+/** Inline, before first paint: run the intro on every full page load, never with reduced motion. */
+export const PRELOADER_SCRIPT = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-pre','run')}else{d.setAttribute('data-pre','skip')}}catch(e){}})()`;
 
 // Five lines enter from the edges and meet at the centre (viewBox 100×100, sliced to fill).
 const LINES = [

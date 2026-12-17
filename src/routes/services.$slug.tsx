@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { Confirm } from "@/components/site/Confirm";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Section } from "@/components/site/PageHero";
-import { PhotoPrint, TactileObject } from "@/components/site/TactileObjects";
+import { ServiceVisual } from "@/components/site/ServiceVisual";
 import { dict, headFor, langOfMatches, useT } from "@/content";
 import { CONTACT, SERVICES, serviceBySlug } from "@/content/site";
 
@@ -91,14 +91,7 @@ function ServicePage() {
             </a>
           </div>
         </div>
-        <div className="relative flex min-h-96 items-center justify-center lg:col-span-6">
-          <svg viewBox="0 0 400 300" aria-hidden="true" className="absolute inset-0 size-full">
-            <path d="M0 250 H120 L220 150 H400" pathLength={1} fill="none" stroke="var(--route)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" className="route-draw" style={{ "--d": "150ms" } as CSSProperties} />
-            <circle cx="120" cy="250" r="7" fill="var(--card)" stroke="var(--route)" strokeWidth="4" />
-          </svg>
-          <TactileObject service={service.key} labels={copy.object} className="enter relative flex w-full -rotate-2 justify-center" />
-          <PhotoPrint src={service.photo} alt={copy.name} eager className="absolute bottom-0 right-0 hidden w-44 rotate-3 sm:block" />
-        </div>
+        <ServiceVisual service={service} name={copy.name} labels={copy.object} eager className="enter pt-6 lg:col-span-6" />
       </section>
 
       <Section className="grid gap-12 border-t border-foreground/15 lg:grid-cols-12">
@@ -128,8 +121,8 @@ function ServicePage() {
         <ol className="relative mt-10 grid gap-8 md:grid-cols-3">
           <span aria-hidden="true" className="absolute left-0 right-0 top-[1.125rem] hidden h-1.5 rounded-full bg-route md:block" />
           {sp.process.map((step, i) => (
-            <li key={step.title} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 md:block">
-              <span className="surface-paper relative flex size-10 items-center justify-center rounded-full font-mono text-sm font-semibold">{i + 1}</span>
+            <li key={step.title} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 md:block">
+              <span className="surface-paper relative flex size-10 items-center justify-center rounded-full font-mono text-sm font-semibold transition-transform duration-200 ease-out group-hover:scale-125 group-hover:bg-route">{i + 1}</span>
               <div className="md:mt-5">
                 <h3 className="text-2xl">{step.title}</h3>
                 <p className="mt-2 text-muted-foreground">{step.body}</p>
@@ -143,7 +136,7 @@ function ServicePage() {
       </Section>
 
       <Section className="grid gap-8 lg:grid-cols-2">
-        <div className="surface-paper rounded-lg p-6 sm:p-8">
+        <div className="surface-paper card-live sheen rounded-lg border-t-4 border-t-route p-6 sm:p-8">
           <h2 className="text-3xl">{sp.proofTitle}</h2>
           <ul className="mt-5 space-y-3 text-muted-foreground">
             {copy.proof.map((p) => (

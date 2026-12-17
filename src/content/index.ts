@@ -1,4 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
+import { useSyncExternalStore } from "react";
 
 import { en, type Dict } from "./en";
 import { fr } from "./fr";
@@ -14,9 +15,29 @@ function toLang(value: unknown): Lang {
   return value === "fr" ? "fr" : "en";
 }
 
-/** Language chosen by the visitor, loaded once by the root route. */
+// A switch made in the browser applies at once, before the server confirms the saved choice.
+let chosen: Lang | null = null;
+const listeners = new Set<() => void>();
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+export function chooseLang(next: Lang) {
+  chosen = next;
+  listeners.forEach((fn) => fn());
+}
+
+/** Language chosen by the visitor: their switch in this visit, else the one loaded by the root route. */
 export function useLang(): Lang {
-  return useRouterState({ select: (s) => toLang(s.matches[0]?.loaderData) });
+  const loaded = useRouterState({ select: (s) => toLang(s.matches[0]?.loaderData) });
+  const picked = useSyncExternalStore(
+    subscribe,
+    () => chosen,
+    () => null,
+  );
+  return picked ?? loaded;
 }
 
 export function useT(): Dict {

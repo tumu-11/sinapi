@@ -3,6 +3,11 @@ import logisticsPhoto from "@/assets/photo-logistics.jpg.asset.json";
 import financePhoto from "@/assets/photo-finance.jpg.asset.json";
 import telecomPhoto from "@/assets/photo-telecom.jpg.asset.json";
 import recruitmentPhoto from "@/assets/photo-recruitment.jpg.asset.json";
+import travelArt from "@/assets/art-travel.jpg.asset.json";
+import logisticsArt from "@/assets/art-logistics.jpg.asset.json";
+import financeArt from "@/assets/art-finance.jpg.asset.json";
+import telecomArt from "@/assets/art-telecom.jpg.asset.json";
+import recruitmentArt from "@/assets/art-recruitment.jpg.asset.json";
 
 export type Lang = "en" | "fr";
 export type ServiceKey = "travel" | "logistics" | "finance" | "telecom" | "recruitment";
@@ -14,15 +19,18 @@ export interface ServiceMeta {
   slug: string;
   no: string;
   color: string;
+  /** SINAPI's own photo. */
   photo: string;
+  /** Illustrative still life in the route colour. */
+  art: string;
 }
 
 export const SERVICES: readonly ServiceMeta[] = [
-  { key: "travel", slug: "tours-travel", no: "01", color: "var(--route-travel)", photo: travelPhoto.url },
-  { key: "logistics", slug: "logistics", no: "02", color: "var(--route-logistics)", photo: logisticsPhoto.url },
-  { key: "finance", slug: "financial-services", no: "03", color: "var(--route-finance)", photo: financePhoto.url },
-  { key: "telecom", slug: "telecommunications", no: "04", color: "var(--route-telecom)", photo: telecomPhoto.url },
-  { key: "recruitment", slug: "recruitment", no: "05", color: "var(--route-recruitment)", photo: recruitmentPhoto.url },
+  { key: "travel", slug: "tours-travel", no: "01", color: "var(--route-travel)", photo: travelPhoto.url, art: travelArt.url },
+  { key: "logistics", slug: "logistics", no: "02", color: "var(--route-logistics)", photo: logisticsPhoto.url, art: logisticsArt.url },
+  { key: "finance", slug: "financial-services", no: "03", color: "var(--route-finance)", photo: financePhoto.url, art: financeArt.url },
+  { key: "telecom", slug: "telecommunications", no: "04", color: "var(--route-telecom)", photo: telecomPhoto.url, art: telecomArt.url },
+  { key: "recruitment", slug: "recruitment", no: "05", color: "var(--route-recruitment)", photo: recruitmentPhoto.url, art: recruitmentArt.url },
 ];
 
 export function serviceBySlug(slug: string): ServiceMeta | undefined {

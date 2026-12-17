@@ -1,7 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { flushSync } from "react-dom";
 
-import { useLang, useT } from "@/content";
+import { chooseLang, useLang, useT } from "@/content";
 import type { Lang } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,15 @@ export function LangSwitch({ tone = "light", id }: { tone?: "light" | "deep"; id
   function choose(next: Lang) {
     if (next === lang) return;
     document.cookie = `sinapi_lang=${next}; path=/; max-age=31536000; samesite=lax`;
+    // Swap every text in one frame and cross-fade the page; no reload, scroll position and forms are kept.
+    const apply = () => {
+      flushSync(() => chooseLang(next));
+      document.documentElement.lang = next;
+    };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still && "startViewTransition" in document) document.startViewTransition(apply);
+    else apply();
+    // Refresh the saved language on the server side too, so page titles follow.
     void router.invalidate();
   }
 
