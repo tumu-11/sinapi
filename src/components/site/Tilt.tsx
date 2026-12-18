@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, type MotionStyle } from "motion/react";
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
 
 /** A card that leans towards a fine pointer and lifts; touch and reduced-motion users get a still card. */
@@ -23,7 +23,7 @@ export function Tilt({ children, className, style, max = 8 }: { children: ReactN
   return (
     <motion.div
       className={className}
-      style={{ ...style, rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+      style={{ ...(style as MotionStyle), rotateX: srx, rotateY: sry, transformPerspective: 900 }}
       whileHover={reduce ? {} : { y: -6, scale: 1.02 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       onPointerMove={onMove}

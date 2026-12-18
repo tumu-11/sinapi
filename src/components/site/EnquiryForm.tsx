@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Send, TriangleAlert } from "lucide-react";
+import { CheckCircle2, TriangleAlert } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type FormEvent } from "react";
 
@@ -8,7 +8,10 @@ import { useLang, useT } from "@/content";
 import { SERVICES, type ServiceKey } from "@/content/site";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { fieldErrors, type EnquiryField } from "@/lib/enquiry.schema";
+import { enquiryWhatsAppUrl } from "@/lib/enquiry.whatsapp";
 import { cn } from "@/lib/utils";
+
+import { WhatsAppIcon } from "./Icons";
 
 type Choice = ServiceKey | "general";
 
@@ -22,20 +25,12 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
   const [service, setService] = useState<Choice>(defaultService);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<EnquiryField, true>>>({});
-  const [sent, setSent] = useState(false);
+  // Once sent: the WhatsApp link that was opened, kept so the visitor can reopen it.
+  const [sent, setSent] = useState("");
 
   const send = useServerFn(submitEnquiry);
-  const mutation = useMutation({
-    mutationFn: send,
-    onSuccess: (result) => {
-      // Success is shown only when the server confirms the enquiry was stored.
-      if (result.ok) {
-        setSent(true);
-        setValues(EMPTY);
-      }
-    },
-  });
-  const failed = mutation.isError || (mutation.isSuccess && !mutation.data.ok);
+  // A record is kept in the background; the enquiry itself travels by WhatsApp.
+  const mutation = useMutation({ mutationFn: send });
 
   const detailsLabel = service === "general" ? "" : t.services[service].detailsLabel;
 
@@ -46,7 +41,6 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (mutation.isPending) return;
     const payload = { service, ...values, details: detailsLabel ? values.details : "", language: lang };
     const found = fieldErrors(payload);
     setErrors(found);
@@ -55,7 +49,20 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    const url = enquiryWhatsAppUrl({
+      serviceName: service === "general" ? t.form.general : t.services[service].name,
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      detailsLabel,
+      details: payload.details,
+      message: values.message,
+    });
+    // Opened inside the tap itself so browsers and phones allow it.
+    window.open(url, "_blank", "noopener");
     mutation.mutate({ data: payload });
+    setSent(url);
+    setValues(EMPTY);
   }
 
   if (sent) {
@@ -70,16 +77,22 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
         <CheckCircle2 className="size-10 text-success" aria-hidden="true" />
         <h3 className="mt-4 text-3xl">{t.form.successTitle}</h3>
         <p className="mt-2 text-muted-foreground">{t.form.success}</p>
-        <button
-          type="button"
-          className="btn-tactile btn-paper mt-6"
-          onClick={() => {
-            setSent(false);
-            mutation.reset();
-          }}
-        >
-          {t.form.another}
-        </button>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href={sent} target="_blank" rel="noreferrer" className="btn-tactile whitespace-normal py-3 text-center">
+            <WhatsAppIcon className="size-4 shrink-0" />
+            {t.form.openAgain}
+          </a>
+          <button
+            type="button"
+            className="btn-tactile btn-paper whitespace-normal py-3"
+            onClick={() => {
+              setSent("");
+              mutation.reset();
+            }}
+          >
+            {t.form.another}
+          </button>
+        </div>
       </motion.div>
     );
   }
@@ -173,18 +186,12 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
       </div>
 
       <div role="alert" className="mt-5 empty:hidden">
-        {failed && (
-          <p className="flex items-start gap-2 rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm font-medium text-foreground">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
-            {t.form.failure}
-          </p>
-        )}
-        {!failed && Object.keys(errors).length > 0 && <p className="text-sm font-medium text-destructive">{t.form.errorsSummary}</p>}
+        {Object.keys(errors).length > 0 && <p className="text-sm font-medium text-destructive">{t.form.errorsSummary}</p>}
       </div>
 
-      <button type="submit" disabled={mutation.isPending} className="btn-tactile mt-5 w-full sm:w-auto">
-        <Send className="size-4" aria-hidden="true" />
-        {mutation.isPending ? t.form.sending : t.form.submit}
+      <button type="submit" className="btn-tactile mt-5 w-full bg-whatsapp sm:w-auto">
+        <WhatsAppIcon className="size-4" />
+        {t.form.submit}
       </button>
     </form>
   );

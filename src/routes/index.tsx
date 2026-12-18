@@ -8,6 +8,7 @@ import counter from "@/assets/photo-counter.jpg.asset.json";
 import { FactsBoard } from "@/components/site/FactsBoard";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { Magnetic } from "@/components/site/Magnetic";
+import { PartnerLogos } from "@/components/site/PartnerLogos";
 import { RouteMap } from "@/components/site/RouteMap";
 import { ServiceVisual } from "@/components/site/ServiceVisual";
 import { PhotoPrint } from "@/components/site/TactileObjects";
@@ -32,7 +33,6 @@ function Home() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative isolate mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-24 lg:pt-16">
-        <div aria-hidden="true" className="aurora" />
         <div className="lg:col-span-5">
           <p className="eyebrow enter text-muted-foreground">{t.hero.eyebrow}</p>
           <h1 className="enter mt-5 text-[clamp(2.75rem,6.4vw,5.25rem)]" style={d(40)}>
@@ -165,6 +165,18 @@ function Home() {
         </div>
       </section>
 
+      {/* ---------- Partners ---------- */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-foreground/15 pt-12">
+          <p className="eyebrow text-muted-foreground">{t.partners.eyebrow}</p>
+          <Link to="/partners" className="link-route">
+            {t.network.partnersLink}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <PartnerLogos compact className="mt-8" />
+      </section>
+
       {/* ---------- Social ---------- */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 border-t border-foreground/15 pt-12 lg:grid-cols-12">
@@ -178,11 +190,10 @@ function Home() {
               { href: CONTACT.instagram, label: t.home.socialInstagram, Icon: Instagram, name: "Instagram", skin: "social-insta" },
               { href: CONTACT.facebook, label: t.home.socialFacebook, Icon: Facebook, name: "Facebook", skin: "social-facebook" },
             ].map(({ href, label, Icon, name, skin }) => (
-              <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={label} className={cn("social-card sheen group", skin)}>
+              <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={label} className={cn("social-card group", skin)}>
                 <Icon className="social-ghost" strokeWidth={1} aria-hidden="true" />
                 <span className="flex items-start justify-between">
                   <span className="relative flex size-14 items-center justify-center rounded-2xl bg-social-foreground/20 transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110">
-                    <span aria-hidden="true" className="social-ring absolute inset-0 rounded-2xl border-2 border-social-foreground/60" />
                     <Icon className="size-7" aria-hidden="true" />
                   </span>
                   <span className="flex size-11 items-center justify-center rounded-full bg-social-foreground text-foreground transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12">

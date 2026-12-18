@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 import { ArrowRight, Check, Phone } from "lucide-react";
 import type { CSSProperties } from "react";
 
+import { BankList } from "@/components/site/BankList";
 import { Confirm } from "@/components/site/Confirm";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Section } from "@/components/site/PageHero";
@@ -116,6 +117,12 @@ function ServicePage() {
         </div>
       </Section>
 
+      {service.key === "finance" && (
+        <Section>
+          <BankList />
+        </Section>
+      )}
+
       <Section>
         <h2 className="text-4xl">{sp.processTitle}</h2>
         <ol className="relative mt-10 grid gap-8 md:grid-cols-3">
@@ -136,7 +143,7 @@ function ServicePage() {
       </Section>
 
       <Section className="grid gap-8 lg:grid-cols-2">
-        <div className="surface-paper card-live sheen rounded-lg border-t-4 border-t-route p-6 sm:p-8">
+        <div className="surface-paper card-live rounded-lg border-t-4 border-t-route p-6 sm:p-8">
           <h2 className="text-3xl">{sp.proofTitle}</h2>
           <ul className="mt-5 space-y-3 text-muted-foreground">
             {copy.proof.map((p) => (

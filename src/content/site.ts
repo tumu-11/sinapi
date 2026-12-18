@@ -8,6 +8,12 @@ import logisticsArt from "@/assets/art-logistics.jpg.asset.json";
 import financeArt from "@/assets/art-finance.jpg.asset.json";
 import telecomArt from "@/assets/art-telecom.jpg.asset.json";
 import recruitmentArt from "@/assets/art-recruitment.jpg.asset.json";
+import logo0 from "@/assets/partner-iata.png.asset.json";
+import logo1 from "@/assets/partner-rwandair.png.asset.json";
+import logo2 from "@/assets/partner-kenya-airways.png.asset.json";
+import logo3 from "@/assets/partner-brussels-airlines.png.asset.json";
+import logo4 from "@/assets/partner-ethiopian-airlines.png.asset.json";
+import logo5 from "@/assets/partner-air-tanzania.png.asset.json";
 
 export type Lang = "en" | "fr";
 export type ServiceKey = "travel" | "logistics" | "finance" | "telecom" | "recruitment";
@@ -58,12 +64,26 @@ export const CONTACT = {
   facebook: "https://www.facebook.com/sinapicompany/",
 } as const;
 
-/** Names displayed in the partner strip of the current website. Text only: no logos without permission. */
-export const PARTNER_NAMES = [
-  "IATA",
-  "RwandAir",
-  "Kenya Airways",
-  "Brussels Airlines",
-  "Ethiopian Airlines",
-  "Air Tanzania",
+/** Travel partners with the logos shown on SINAPI's current website (logos displayed at SINAPI's request). */
+export const PARTNERS = [
+  { name: "IATA", logo: logo0.url, width: 234, height: 137 },
+  { name: "RwandAir", logo: logo1.url, width: 440, height: 114 },
+  { name: "Kenya Airways", logo: logo2.url, width: 418, height: 120 },
+  { name: "Brussels Airlines", logo: logo3.url, width: 301, height: 167 },
+  { name: "Ethiopian Airlines", logo: logo4.url, width: 347, height: 145 },
+  { name: "Air Tanzania", logo: logo5.url, width: 390, height: 120 },
+] as const;
+
+/** Banks and mobile-money services SINAPI serves as an agent (supplied by SINAPI, Dec 2026). */
+export const BANKS = [
+  "EcoCash",
+  "IBB Mobile+",
+  "BCB",
+  "Bancobu eNoti",
+  "Lumicash",
+  "Helá Credit Union",
+  "Xpress Point",
+  "FinBank",
+  "CRDB Bank",
+  "KCB",
 ] as const;

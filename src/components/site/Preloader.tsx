@@ -16,15 +16,15 @@ const LINES = [
 ] as const;
 
 /**
- * Pure CSS timeline (see styles.css): routes converge (0–480ms), the mark settles (380–640ms),
- * the surface opens (850–1150ms). The page underneath is fully rendered throughout.
+ * Pure CSS timeline (see styles.css), three seconds in all: routes converge (0–1.8s), the mark settles (1s),
+ * a line fills under it (1.1–2.35s), the surface opens (2.57–3s). The page underneath is fully rendered throughout.
  */
 export function Preloader() {
   useEffect(() => {
     const root = document.documentElement;
     if (root.getAttribute("data-pre") !== "run") return;
     const finish = () => root.setAttribute("data-pre", "done");
-    const timer = window.setTimeout(finish, 1180);
+    const timer = window.setTimeout(finish, 3040);
     window.addEventListener("pointerdown", finish, { once: true });
     window.addEventListener("keydown", finish, { once: true });
     return () => {
@@ -50,13 +50,16 @@ export function Preloader() {
               strokeWidth="0.6"
               strokeLinejoin="round"
               className="preloader-line"
-              style={{ animationDelay: `${i * 40}ms` }}
+              style={{ animationDelay: `${i * 120}ms` }}
             />
           ))}
         </svg>
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <div className="preloader-mark rounded-full bg-card px-7 py-4 shadow-paper">
             <img src={logo.url} alt="" width={425} height={190} className="h-14 w-auto sm:h-16" />
+          </div>
+          <div className="mx-auto mt-5 h-1 w-40 overflow-hidden rounded-full bg-deep-foreground/20">
+            <div className="preloader-bar bg-rainbow size-full" />
           </div>
         </div>
       </div>

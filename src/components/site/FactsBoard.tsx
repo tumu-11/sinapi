@@ -58,7 +58,7 @@ export function FactsBoard() {
           <Tilt
             key={f.label}
             style={{ "--route": COLORS[i % COLORS.length] } as CSSProperties}
-            className="card-glow sheen surface-recessed flex flex-col rounded-lg p-4"
+            className="card-glow surface-recessed flex flex-col rounded-lg p-4"
           >
             <dt className="order-2 mt-3 text-sm text-muted-foreground sm:text-base">{f.label}</dt>
             <dd className="order-1 font-display text-[clamp(1.6rem,7vw,2.75rem)] leading-none tracking-tight tabular-nums lg:text-[2.5rem]">
