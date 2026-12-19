@@ -72,7 +72,7 @@ function ServicePage() {
             <span className="h-1 w-10 rounded-full bg-route" />
             {sp.eyebrow} {service.no}
           </p>
-          <h1 className="enter mt-4 text-[clamp(2.75rem,6.5vw,5.25rem)]" style={{ "--d": "60ms" } as CSSProperties}>
+          <h1 className="enter mt-4 text-[clamp(2rem,9.5vw,5.25rem)] lg:text-[clamp(2.75rem,6.5vw,5.25rem)]" style={{ "--d": "60ms" } as CSSProperties}>
             {copy.name}
           </h1>
           <p className="enter mt-5 text-2xl font-medium" style={{ "--d": "110ms" } as CSSProperties}>

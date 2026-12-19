@@ -86,4 +86,5 @@ export const BANKS = [
   "FinBank",
   "CRDB Bank",
   "KCB",
+  "Ni Akaravyo",
 ] as const;

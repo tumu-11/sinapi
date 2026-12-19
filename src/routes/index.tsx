@@ -85,7 +85,7 @@ function Home() {
                     <p aria-hidden="true" className="font-display text-7xl leading-none text-route lg:text-8xl">
                       {s.no}
                     </p>
-                    <h3 className="mt-3 text-4xl lg:text-5xl">{copy.name}</h3>
+                    <h3 className="mt-3 text-[clamp(1.75rem,8.5vw,2.25rem)] lg:text-5xl">{copy.name}</h3>
                     <p className="mt-4 text-xl font-medium">{copy.tagline}</p>
                     <p className="mt-3 max-w-[48ch] text-muted-foreground">{copy.summary}</p>
                     <Link to="/services/$slug" params={{ slug: s.slug }} className="link-route mt-5">

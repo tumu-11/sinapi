@@ -180,6 +180,9 @@
     line-height: 1.05;
     font-variation-settings: "opsz" 144, "SOFT" 30;
     text-wrap: balance;
+    /* Long words (Telecommunications) hyphenate instead of widening small phones. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   :focus-visible {
     outline: 3px solid var(--ring);

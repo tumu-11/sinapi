@@ -25,8 +25,14 @@ export function LangSwitch({ tone = "light", id }: { tone?: "light" | "deep"; id
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still && "startViewTransition" in document) document.startViewTransition(apply);
     else apply();
-    // Refresh the saved language on the server side too, so page titles follow.
-    void router.invalidate();
+    // Reload the saved language so page titles follow, and keep the visitor where they were reading.
+    const y = window.scrollY;
+    const stay = () => window.scrollTo({ top: y, behavior: "instant" });
+    const off = router.subscribe("onRendered", () => {
+      off();
+      stay();
+    });
+    void router.invalidate().then(stay);
   }
 
   return (
