@@ -96,7 +96,7 @@
   --shadow-recessed: var(--sh-recessed);
 }
 
-/* SINAPI tokens — derived from the logo: deep forest pill, emerald lettering, mint band, olive leaf.
+/* SINAPI tokens - derived from the logo: deep forest pill, emerald lettering, mint band, olive leaf.
    Light comes from the top-left on every shadow. */
 :root {
   --radius: 0.5rem;
