@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "SINAPI Company — travel, logistics, financial services, telecommunications and recruitment under one name.",
+          "SINAPI Company, travel, logistics, financial services, telecommunications and recruitment under one name.",
       },
       { name: "author", content: "SINAPI Company" },
       { name: "theme-color", content: "#0b3b31" },
@@ -140,7 +140,10 @@ function RootComponent() {
             className="pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-leaf"
             initial={{ scaleX: 0, opacity: 1 }}
             animate={{ scaleX: 1, opacity: 0 }}
-            transition={{ scaleX: { duration: 0.35, ease: "easeOut" }, opacity: { duration: 0.2, delay: 0.3 } }}
+            transition={{
+              scaleX: { duration: 0.35, ease: "easeOut" },
+              opacity: { duration: 0.2, delay: 0.3 },
+            }}
           />
         )}
         <motion.main

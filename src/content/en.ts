@@ -2,7 +2,7 @@ export const en = {
   meta: {
     site: "SINAPI Company",
     home: {
-      title: "SINAPI Company — Travel, logistics, finance, telecom and recruitment",
+      title: "SINAPI Company: Travel, logistics, finance, telecom and recruitment",
       description:
         "SINAPI Company brings five services together: an air travel agency, a DHL service point, money transfer and mobile banking, wholesale recharge cards and recruitment.",
     },
@@ -12,20 +12,22 @@ export const en = {
         "SINAPI Company is a multiservice business offering a wide range of services under one name, with customer assistance at its centre.",
     },
     services: {
-      title: "Our services — SINAPI Company",
+      title: "Our services | SINAPI Company",
       description:
         "Five services, each with its own team: Tours & Travel, Logistics, Financial Services, Telecommunications and Recruitment.",
     },
     network: {
-      title: "Our network — SINAPI Company branches",
-      description: "Where to find SINAPI Company: head office address, branches and opening information.",
+      title: "Our network | SINAPI Company branches",
+      description:
+        "Where to find SINAPI Company: head office address, branches and opening information.",
     },
     partners: {
-      title: "Partners — SINAPI Company",
-      description: "The organisations and airlines SINAPI Company presents as partners on its website.",
+      title: "Partners | SINAPI Company",
+      description:
+        "The organisations and airlines SINAPI Company presents as partners on its website.",
     },
     contact: {
-      title: "Contact SINAPI Company — Make an enquiry",
+      title: "Contact SINAPI Company | Make an enquiry",
       description:
         "Send an enquiry to the right SINAPI service, or reach the company by phone, WhatsApp or email.",
     },
@@ -53,6 +55,10 @@ export const en = {
     call: "Call",
     whatsapp: "WhatsApp",
     whatsappAria: "Chat with SINAPI on WhatsApp",
+    whatsappTitle: "Chat with SINAPI",
+    whatsappBody: "Our team is ready to help. Start a WhatsApp conversation with us.",
+    whatsappStart: "Start WhatsApp chat",
+    whatsappClose: "Close WhatsApp contact panel",
     email: "Email",
     address: "Address",
     openMap: "Open in Google Maps",
@@ -68,7 +74,7 @@ export const en = {
   hero: {
     eyebrow: "SINAPI Company · Multiservice",
     title: "Five services, one trusted address.",
-    sub: "Travel, DHL shipping, money transfer and mobile banking, recharge cards and recruitment — reliable services for a simpler everyday.",
+    sub: "Travel, DHL shipping, money transfer and mobile banking, recharge cards and recruitment, with reliable services for a simpler everyday.",
     primary: "Make an enquiry",
     secondary: "Explore our services",
     mapLabel: "SINAPI connected routes: choose a service",
@@ -79,13 +85,16 @@ export const en = {
     chaptersEyebrow: "Our services",
     chaptersTitle: "Reliable services, for a simpler everyday.",
     chaptersIntro:
-      "Each service runs on its own line. Follow the one you need — they all lead back to the same company.",
+      "Each service runs on its own line. Follow the one you need; they all lead back to the same company.",
     whyEyebrow: "Why choose us",
     whyTitle: "Our priority: a fast, reliable and accessible service, at any time.",
     why: [
       {
         title: "Available 24 hours a day, 6 days a week",
-        points: ["We answer your requests at any time.", "Ideal for emergencies and the unexpected."],
+        points: [
+          "We answer your requests at any time.",
+          "Ideal for emergencies and the unexpected.",
+        ],
       },
       {
         title: "Fast and efficient",
@@ -123,7 +132,7 @@ export const en = {
     socialEyebrow: "Follow SINAPI",
     socialTitle: "News, offers and daily life at the counters.",
     socialBody:
-      "Promotions and announcements are published on SINAPI's official accounts. Open them directly — we don't copy posts onto this site.",
+      "Promotions and announcements are published on SINAPI's official accounts. Open them directly. We don't copy posts onto this site.",
     socialInstagram: "SINAPI on Instagram",
     socialFacebook: "SINAPI on Facebook",
     ctaTitle: "Tell us which route you need.",
@@ -151,51 +160,82 @@ export const en = {
         "Visa, hotel or insurance assistance, if any",
       ],
       detailsLabel: "Destination and travel dates (optional)",
-      object: ["Boarding pass", "From", "To", "Here", "Wherever next", "Passenger", "You", "Assistance", "Any time"],
+      object: [
+        "Boarding pass",
+        "From",
+        "To",
+        "Here",
+        "Wherever next",
+        "Passenger",
+        "You",
+        "Assistance",
+        "Any time",
+      ],
     },
     logistics: {
       name: "Logistics",
       short: "Logistics",
       tagline: "A DHL service point for your parcels and documents.",
       summary: "A DHL service point where you can send parcels and courier documents.",
-      body: "SINAPI operates a DHL service point (\"Point de services DHL\"), where customers hand in parcels and courier documents for shipment.",
+      body: 'SINAPI operates a DHL service point ("Point de services DHL"), where customers hand in parcels and courier documents for shipment.',
       audience: ["Individuals and businesses who need to send a parcel or documents."],
       offers: ["Sending parcels and courier documents through the DHL service point"],
-      proof: ["\"Point de services DHL\" is listed among SINAPI's services on the current website."],
+      proof: ['"Point de services DHL" is listed among SINAPI\'s services on the current website.'],
       confirm: [
         "Formal status of the DHL relationship and permission to use DHL branding",
         "Which SINAPI branches accept shipments",
         "Whether parcel collection or reception is offered",
-        "Rates and tracking are provided by the carrier — no tracking tool is offered on this site",
+        "Rates and tracking are provided by the carrier; no tracking tool is offered on this site",
       ],
       detailsLabel: "What are you sending, and to where? (optional)",
-      object: ["Shipment tag", "Sender", "You", "Via", "SINAPI service point", "Contents", "Parcels · Documents", "Handle with care"],
+      object: [
+        "Shipment tag",
+        "Sender",
+        "You",
+        "Via",
+        "SINAPI service point",
+        "Contents",
+        "Parcels · Documents",
+        "Handle with care",
+      ],
     },
     finance: {
       name: "Financial Services",
       short: "Finance",
       tagline: "The simple, fast and reliable way to make your transactions.",
-      summary: "Money transfer and mobile banking — simple, fast and reliable.",
+      summary: "Money transfer and mobile banking: simple, fast and reliable.",
       body: "SINAPI offers money transfer and mobile banking: the simple, fast and reliable way to make your transactions, available 24 hours a day according to the current website.",
       audience: ["Anyone who needs to send or receive money, or use mobile banking services."],
       offers: ["Money transfer", "Mobile banking", "Agent banking"],
-      proof: ["Money transfer is presented as available 24 hours a day on SINAPI's current website."],
+      proof: [
+        "Money transfer is presented as available 24 hours a day on SINAPI's current website.",
+      ],
       confirm: [
         "Licences and regulatory approvals",
         "Fees, limits and whether transfers are domestic, international or both",
       ],
       detailsLabel: "",
-      object: ["Ledger", "Money transfer", "Mobile banking", "Simple", "Fast", "Reliable", "Counter open"],
+      object: [
+        "Ledger",
+        "Money transfer",
+        "Mobile banking",
+        "Simple",
+        "Fast",
+        "Reliable",
+        "Counter open",
+      ],
     },
     telecom: {
       name: "Telecommunications",
       short: "Telecom",
       tagline: "Wholesale recharge cards, supplied in volume.",
       summary: "Wholesale supply of recharge cards (airtime units).",
-      body: "SINAPI is a wholesaler of recharge cards — airtime units — supplying them in volume.",
+      body: "SINAPI is a wholesaler of recharge cards (airtime units), supplying them in volume.",
       audience: ["Retailers, kiosks and resellers who buy recharge cards wholesale."],
       offers: ["Wholesale recharge cards (airtime units)"],
-      proof: ["\"Grossiste des cartes de recharge\" is listed among SINAPI's services on the current website."],
+      proof: [
+        '"Grossiste des cartes de recharge" is listed among SINAPI\'s services on the current website.',
+      ],
       confirm: [
         "Operators and networks supplied",
         "Minimum order quantities and pricing",
@@ -207,12 +247,12 @@ export const en = {
     recruitment: {
       name: "Recruitment",
       short: "Recruitment",
-      tagline: "Sinapi Recruitment — the company's recruitment service.",
+      tagline: "Sinapi Recruitment, the company's recruitment service.",
       summary: "Sinapi Recruitment, the company's recruitment service.",
-      body: "Sinapi Recruitment is listed among the company's services on the current website. Details of how the service works have not been published yet — contact the team to learn more.",
+      body: "Sinapi Recruitment is listed among the company's services on the current website. Details of how the service works have not been published yet; contact the team to learn more.",
       audience: [] as string[],
       offers: ["Recruitment service (details to be published)"],
-      proof: ["\"Sinapi Recruitment\" is listed among SINAPI's services on the current website."],
+      proof: ['"Sinapi Recruitment" is listed among SINAPI\'s services on the current website.'],
       confirm: [
         "Who the service is for: employers, candidates or both",
         "Sectors and countries covered",
@@ -220,7 +260,14 @@ export const en = {
         "Licences or approvals",
       ],
       detailsLabel: "Are you an employer or a candidate? (optional)",
-      object: ["Candidate file", "Sinapi Recruitment", "Profile", "Experience", "References", "Confidential"],
+      object: [
+        "Candidate file",
+        "Sinapi Recruitment",
+        "Profile",
+        "Experience",
+        "References",
+        "Confidential",
+      ],
     },
   },
   servicePage: {
@@ -229,15 +276,25 @@ export const en = {
     audienceTitle: "Who it is for",
     processTitle: "How to get started",
     process: [
-      { title: "Tell us what you need", body: "Send the enquiry form, call, or write on WhatsApp." },
-      { title: "The team answers", body: "Your request is passed to the SINAPI team in charge of this service." },
-      { title: "Continue with SINAPI", body: "The team tells you the next steps, at a branch or remotely." },
+      {
+        title: "Tell us what you need",
+        body: "Send the enquiry form, call, or write on WhatsApp.",
+      },
+      {
+        title: "The team answers",
+        body: "Your request is passed to the SINAPI team in charge of this service.",
+      },
+      {
+        title: "Continue with SINAPI",
+        body: "The team tells you the next steps, at a branch or remotely.",
+      },
     ],
     processNote: "Detailed steps specific to this service",
     proofTitle: "What is verified",
     confirmTitle: "Information still to confirm",
     enquireTitle: "Enquire about",
-    enquireBody: "Your message opens in WhatsApp, addressed to SINAPI. No online booking or payment happens on this site.",
+    enquireBody:
+      "Your message opens in WhatsApp, addressed to SINAPI. No online booking or payment happens on this site.",
     others: "Other routes",
   },
   about: {
@@ -258,7 +315,8 @@ export const en = {
     missionTitle: "Mission and vision",
     mission: "Mission and vision statements",
     otherTitle: "Also shown on SINAPI's brand material",
-    other: "Wholesale of Eagle Mineral Water appears on the company's cover image but is not among the five services presented here",
+    other:
+      "Wholesale of Eagle Mineral Water appears on the company's cover image but is not among the five services presented here",
     hours: "Opening days: the website states 6 days a week, the cover image states 7 days a week",
   },
   network: {
@@ -289,7 +347,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     title: "Tell us which route you need.",
-    lead: "Choose a service and write to us. Your message opens in WhatsApp, addressed to SINAPI — nothing is booked or paid on this site.",
+    lead: "Choose a service and write to us. Your message opens in WhatsApp, addressed to SINAPI. Nothing is booked or paid on this site.",
     direct: "Reach us directly",
   },
   form: {
@@ -304,10 +362,12 @@ export const en = {
     submit: "Send on WhatsApp",
     sending: "Sending…",
     successTitle: "Your message is ready in WhatsApp",
-    success: "WhatsApp has opened with your enquiry addressed to SINAPI. Press send there to deliver it.",
+    success:
+      "WhatsApp has opened with your enquiry addressed to SINAPI. Press send there to deliver it.",
     openAgain: "Open WhatsApp again",
     another: "Send another enquiry",
-    failure: "Your message could not be sent. Nothing was lost — please try again, or contact us by phone or WhatsApp.",
+    failure:
+      "Your message could not be sent. Nothing was lost. Please try again, or contact us by phone or WhatsApp.",
     errorsSummary: "Please correct the highlighted fields.",
     errors: {
       service: "Choose a service.",

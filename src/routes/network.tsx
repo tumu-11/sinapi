@@ -30,11 +30,21 @@ function Network() {
         <div className="lg:col-span-6 lg:col-start-7">
           <h2 className="text-4xl">{n.branchesTitle}</h2>
           {/* 13 branches are stated by SINAPI; none is named here until the list is supplied. */}
-          <ol className="surface-recessed mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg sm:grid-cols-3" aria-hidden="true">
+          <ol
+            className="surface-recessed mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg sm:grid-cols-3"
+            aria-hidden="true"
+          >
             {Array.from({ length: 13 }, (_, i) => (
-              <li key={i} className="flex h-14 items-center gap-3 px-4 font-mono text-sm text-muted-foreground">
+              <li
+                key={i}
+                className="flex h-14 items-center gap-3 px-4 font-mono text-sm text-muted-foreground"
+              >
                 <span className="size-2.5 rounded-full border-2 border-foreground/40" />
-                {String(i + 1).padStart(2, "0")} — — —
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <span
+                  aria-hidden="true"
+                  className="h-px flex-1 border-t border-dashed border-foreground/30"
+                />
               </li>
             ))}
           </ol>

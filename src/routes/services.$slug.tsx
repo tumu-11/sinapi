@@ -19,9 +19,10 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ matches, params }) => {
     const service = serviceBySlug(params.slug);
     const t = dict(langOfMatches(matches));
-    if (!service) return { meta: [{ title: t.common.notFoundTitle }, { name: "robots", content: "noindex" }] };
+    if (!service)
+      return { meta: [{ title: t.common.notFoundTitle }, { name: "robots", content: "noindex" }] };
     const copy = t.services[service.key];
-    return headFor(`${copy.name} — SINAPI Company`, copy.summary);
+    return headFor(`${copy.name} | SINAPI Company`, copy.summary);
   },
   component: ServicePage,
   notFoundComponent: ServiceNotFound,
@@ -72,16 +73,28 @@ function ServicePage() {
             <span className="h-1 w-10 rounded-full bg-route" />
             {sp.eyebrow} {service.no}
           </p>
-          <h1 className="enter mt-4 text-[clamp(2rem,9.5vw,5.25rem)] lg:text-[clamp(2.75rem,6.5vw,5.25rem)]" style={{ "--d": "60ms" } as CSSProperties}>
+          <h1
+            className="enter mt-4 text-[clamp(2rem,9.5vw,5.25rem)] lg:text-[clamp(2.75rem,6.5vw,5.25rem)]"
+            style={{ "--d": "60ms" } as CSSProperties}
+          >
             {copy.name}
           </h1>
-          <p className="enter mt-5 text-2xl font-medium" style={{ "--d": "110ms" } as CSSProperties}>
+          <p
+            className="enter mt-5 text-2xl font-medium"
+            style={{ "--d": "110ms" } as CSSProperties}
+          >
             {copy.tagline}
           </p>
-          <p className="enter mt-4 max-w-[56ch] text-lg text-muted-foreground" style={{ "--d": "160ms" } as CSSProperties}>
+          <p
+            className="enter mt-4 max-w-[56ch] text-lg text-muted-foreground"
+            style={{ "--d": "160ms" } as CSSProperties}
+          >
             {copy.body}
           </p>
-          <div className="enter mt-8 flex flex-col gap-3 sm:flex-row" style={{ "--d": "210ms" } as CSSProperties}>
+          <div
+            className="enter mt-8 flex flex-col gap-3 sm:flex-row"
+            style={{ "--d": "210ms" } as CSSProperties}
+          >
             <a href="#enquire" className="btn-tactile">
               {t.common.enquire}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -92,7 +105,13 @@ function ServicePage() {
             </a>
           </div>
         </div>
-        <ServiceVisual service={service} name={copy.name} labels={copy.object} eager className="enter pt-6 lg:col-span-6" />
+        <ServiceVisual
+          service={service}
+          name={copy.name}
+          labels={copy.object}
+          eager
+          className="enter pt-6 lg:col-span-6"
+        />
       </section>
 
       <Section className="grid gap-12 border-t border-foreground/15 lg:grid-cols-12">
@@ -100,7 +119,10 @@ function ServicePage() {
           <h2 className="text-4xl">{sp.offersTitle}</h2>
           <ul className="mt-6 divide-y divide-foreground/10 border-y border-foreground/10">
             {copy.offers.map((o) => (
-              <li key={o} className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 py-4 text-lg">
+              <li
+                key={o}
+                className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 py-4 text-lg"
+              >
                 <span className="mt-0.5 flex size-7 items-center justify-center rounded-full bg-route text-foreground">
                   <Check className="size-4" aria-hidden="true" />
                 </span>
@@ -112,7 +134,11 @@ function ServicePage() {
         <div className="lg:col-span-4 lg:col-start-9">
           <h2 className="text-3xl">{sp.audienceTitle}</h2>
           <div className="mt-6 space-y-3 text-lg text-muted-foreground">
-            {copy.audience.length > 0 ? copy.audience.map((a) => <p key={a}>{a}</p>) : <Confirm block>{copy.confirm[0] ?? sp.audienceTitle}</Confirm>}
+            {copy.audience.length > 0 ? (
+              copy.audience.map((a) => <p key={a}>{a}</p>)
+            ) : (
+              <Confirm block>{copy.confirm[0] ?? sp.audienceTitle}</Confirm>
+            )}
           </div>
         </div>
       </Section>
@@ -126,10 +152,18 @@ function ServicePage() {
       <Section>
         <h2 className="text-4xl">{sp.processTitle}</h2>
         <ol className="relative mt-10 grid gap-8 md:grid-cols-3">
-          <span aria-hidden="true" className="absolute left-0 right-0 top-[1.125rem] hidden h-1.5 rounded-full bg-route md:block" />
+          <span
+            aria-hidden="true"
+            className="absolute left-0 right-0 top-[1.125rem] hidden h-1.5 rounded-full bg-route md:block"
+          />
           {sp.process.map((step, i) => (
-            <li key={step.title} className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 md:block">
-              <span className="surface-paper relative flex size-10 items-center justify-center rounded-full font-mono text-sm font-semibold transition-transform duration-200 ease-out group-hover:scale-125 group-hover:bg-route">{i + 1}</span>
+            <li
+              key={step.title}
+              className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 md:block"
+            >
+              <span className="surface-paper relative flex size-10 items-center justify-center rounded-full font-mono text-sm font-semibold transition-transform duration-200 ease-out group-hover:scale-125 group-hover:bg-route">
+                {i + 1}
+              </span>
               <div className="md:mt-5">
                 <h3 className="text-2xl">{step.title}</h3>
                 <p className="mt-2 text-muted-foreground">{step.body}</p>
@@ -180,7 +214,11 @@ function ServicePage() {
         <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((s) => (
             <li key={s.key} style={{ "--route": s.color } as CSSProperties}>
-              <Link to="/services/$slug" params={{ slug: s.slug }} className="flex min-h-14 items-center gap-3 border-t-4 border-route pt-3 font-display text-2xl tracking-tight transition-[padding] duration-150 ease-out hover:pl-2">
+              <Link
+                to="/services/$slug"
+                params={{ slug: s.slug }}
+                className="flex min-h-14 items-center gap-3 border-t-4 border-route pt-3 font-display text-2xl tracking-tight transition-[padding] duration-150 ease-out hover:pl-2"
+              >
                 {t.services[s.key].name}
               </Link>
             </li>

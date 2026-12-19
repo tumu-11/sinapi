@@ -41,7 +41,12 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const payload = { service, ...values, details: detailsLabel ? values.details : "", language: lang };
+    const payload = {
+      service,
+      ...values,
+      details: detailsLabel ? values.details : "",
+      language: lang,
+    };
     const found = fieldErrors(payload);
     setErrors(found);
     const first = (["name", "email", "phone", "details", "message"] as const).find((f) => found[f]);
@@ -78,7 +83,12 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
         <h3 className="mt-4 text-3xl">{t.form.successTitle}</h3>
         <p className="mt-2 text-muted-foreground">{t.form.success}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href={sent} target="_blank" rel="noreferrer" className="btn-tactile whitespace-normal py-3 text-center">
+          <a
+            href={sent}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-tactile whitespace-normal py-3 text-center"
+          >
             <WhatsAppIcon className="size-4 shrink-0" />
             {t.form.openAgain}
           </a>
@@ -105,7 +115,10 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
   });
   const error = (name: EnquiryField) =>
     errors[name] && (
-      <p id={`${uid}-${name}-error`} className="mt-2 flex items-center gap-2 text-sm font-medium text-destructive">
+      <p
+        id={`${uid}-${name}-error`}
+        className="mt-2 flex items-center gap-2 text-sm font-medium text-destructive"
+      >
         <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
         {t.form.errors[name]}
       </p>
@@ -113,7 +126,12 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
   const label = "mb-2 block text-sm font-semibold";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="surface-paper rounded-lg p-5 sm:p-8">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="surface-paper rounded-lg p-5 sm:p-8"
+    >
       <fieldset>
         <legend className={label}>{t.form.service}</legend>
         <div className="flex flex-wrap gap-2">
@@ -128,8 +146,18 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
                   on ? "translate-y-px bg-secondary shadow-recessed" : "btn-paper",
                 )}
               >
-                <input type="radio" name="service" value={key} checked={on} onChange={() => setService(key)} className="sr-only" />
-                <span className="size-2.5 rounded-full" style={{ backgroundColor: meta ? meta.color : "var(--primary)" }} />
+                <input
+                  type="radio"
+                  name="service"
+                  value={key}
+                  checked={on}
+                  onChange={() => setService(key)}
+                  className="sr-only"
+                />
+                <span
+                  className="size-2.5 rounded-full"
+                  style={{ backgroundColor: meta ? meta.color : "var(--primary)" }}
+                />
                 {key === "general" ? t.form.general : t.services[key].name}
               </label>
             );
@@ -139,18 +167,47 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${uid}-name`} className={label}>{t.form.name}</label>
-          <input {...field("name")} type="text" autoComplete="name" required value={values.name} onChange={(e) => set("name", e.target.value)} className="field-recessed" />
+          <label htmlFor={`${uid}-name`} className={label}>
+            {t.form.name}
+          </label>
+          <input
+            {...field("name")}
+            type="text"
+            autoComplete="name"
+            required
+            value={values.name}
+            onChange={(e) => set("name", e.target.value)}
+            className="field-recessed"
+          />
           {error("name")}
         </div>
         <div>
-          <label htmlFor={`${uid}-email`} className={label}>{t.form.email}</label>
-          <input {...field("email")} type="email" autoComplete="email" required value={values.email} onChange={(e) => set("email", e.target.value)} className="field-recessed" />
+          <label htmlFor={`${uid}-email`} className={label}>
+            {t.form.email}
+          </label>
+          <input
+            {...field("email")}
+            type="email"
+            autoComplete="email"
+            required
+            value={values.email}
+            onChange={(e) => set("email", e.target.value)}
+            className="field-recessed"
+          />
           {error("email")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={`${uid}-phone`} className={label}>{t.form.phone}</label>
-          <input {...field("phone")} type="tel" autoComplete="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)} className="field-recessed" />
+          <label htmlFor={`${uid}-phone`} className={label}>
+            {t.form.phone}
+          </label>
+          <input
+            {...field("phone")}
+            type="tel"
+            autoComplete="tel"
+            value={values.phone}
+            onChange={(e) => set("phone", e.target.value)}
+            className="field-recessed"
+          />
           {error("phone")}
         </div>
 
@@ -160,12 +217,24 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
               key="details"
               className="overflow-hidden sm:col-span-2"
               initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1, transition: { duration: 0.25, ease: "easeOut" } }}
+              animate={{
+                height: "auto",
+                opacity: 1,
+                transition: { duration: 0.25, ease: "easeOut" },
+              }}
               exit={{ height: 0, opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
             >
               <div className="p-0.5">
-                <label htmlFor={`${uid}-details`} className={label}>{detailsLabel}</label>
-                <input {...field("details")} type="text" value={values.details} onChange={(e) => set("details", e.target.value)} className="field-recessed" />
+                <label htmlFor={`${uid}-details`} className={label}>
+                  {detailsLabel}
+                </label>
+                <input
+                  {...field("details")}
+                  type="text"
+                  value={values.details}
+                  onChange={(e) => set("details", e.target.value)}
+                  className="field-recessed"
+                />
                 {error("details")}
               </div>
             </motion.div>
@@ -173,8 +242,18 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
         </AnimatePresence>
 
         <div className="sm:col-span-2">
-          <label htmlFor={`${uid}-message`} className={label}>{t.form.message}</label>
-          <textarea {...field("message")} required rows={5} placeholder={t.form.messageHint} value={values.message} onChange={(e) => set("message", e.target.value)} className="field-recessed resize-y" />
+          <label htmlFor={`${uid}-message`} className={label}>
+            {t.form.message}
+          </label>
+          <textarea
+            {...field("message")}
+            required
+            rows={5}
+            placeholder={t.form.messageHint}
+            value={values.message}
+            onChange={(e) => set("message", e.target.value)}
+            className="field-recessed resize-y"
+          />
           {error("message")}
         </div>
       </div>
@@ -182,14 +261,27 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: C
       {/* Spam trap: hidden from people and assistive technology. */}
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor={`${uid}-trap`}>{t.form.trap}</label>
-        <input id={`${uid}-trap`} name="company_website" type="text" tabIndex={-1} autoComplete="off" value={values.trap} onChange={(e) => set("trap", e.target.value)} />
+        <input
+          id={`${uid}-trap`}
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.trap}
+          onChange={(e) => set("trap", e.target.value)}
+        />
       </div>
 
       <div role="alert" className="mt-5 empty:hidden">
-        {Object.keys(errors).length > 0 && <p className="text-sm font-medium text-destructive">{t.form.errorsSummary}</p>}
+        {Object.keys(errors).length > 0 && (
+          <p className="text-sm font-medium text-destructive">{t.form.errorsSummary}</p>
+        )}
       </div>
 
-      <button type="submit" className="btn-tactile mt-5 w-full bg-whatsapp sm:w-auto">
+      <button
+        type="submit"
+        className="btn-tactile mt-5 w-full whitespace-normal text-center leading-tight bg-whatsapp sm:w-auto"
+      >
         <WhatsAppIcon className="size-4" />
         {t.form.submit}
       </button>

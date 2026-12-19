@@ -4,7 +4,7 @@ export const fr: Dict = {
   meta: {
     site: "SINAPI Company",
     home: {
-      title: "SINAPI Company — Voyage, logistique, finance, télécoms et recrutement",
+      title: "SINAPI Company : Voyage, logistique, finance, télécoms et recrutement",
       description:
         "SINAPI Company réunit cinq services : agence de voyage aérien, point de services DHL, transfert d'argent et mobile banking, grossiste des cartes de recharge et recrutement.",
     },
@@ -14,20 +14,21 @@ export const fr: Dict = {
         "SINAPI Company est une entreprise multiservice qui englobe une large gamme de services, avec l'assistance clientèle au centre.",
     },
     services: {
-      title: "Nos services — SINAPI Company",
+      title: "Nos services | SINAPI Company",
       description:
         "Cinq services, chacun avec son équipe : Tours & Travel, Logistique, Services financiers, Télécommunications et Recrutement.",
     },
     network: {
-      title: "Notre réseau — Agences SINAPI Company",
+      title: "Notre réseau | Agences SINAPI Company",
       description: "Où trouver SINAPI Company : adresse du siège, agences et horaires.",
     },
     partners: {
-      title: "Partenaires — SINAPI Company",
-      description: "Les organisations et compagnies aériennes présentées comme partenaires sur le site de SINAPI Company.",
+      title: "Partenaires | SINAPI Company",
+      description:
+        "Les organisations et compagnies aériennes présentées comme partenaires sur le site de SINAPI Company.",
     },
     contact: {
-      title: "Contacter SINAPI Company — Faire une demande",
+      title: "Contacter SINAPI Company | Faire une demande",
       description:
         "Envoyez une demande au bon service SINAPI, ou joignez l'entreprise par téléphone, WhatsApp ou email.",
     },
@@ -55,6 +56,10 @@ export const fr: Dict = {
     call: "Appel",
     whatsapp: "WhatsApp",
     whatsappAria: "Discuter avec SINAPI sur WhatsApp",
+    whatsappTitle: "Discuter avec SINAPI",
+    whatsappBody: "Notre équipe est prête à vous aider. Démarrez une conversation WhatsApp.",
+    whatsappStart: "Démarrer une discussion WhatsApp",
+    whatsappClose: "Fermer le panneau de contact WhatsApp",
     email: "Email",
     address: "Adresse",
     openMap: "Ouvrir dans Google Maps",
@@ -70,7 +75,7 @@ export const fr: Dict = {
   hero: {
     eyebrow: "SINAPI Company · Multiservice",
     title: "Cinq services, une seule adresse de confiance.",
-    sub: "Voyage, envois DHL, transfert d'argent et mobile banking, cartes de recharge et recrutement — des services fiables, pour un quotidien simplifié.",
+    sub: "Voyage, envois DHL, transfert d'argent et mobile banking, cartes de recharge et recrutement, avec des services fiables pour simplifier le quotidien.",
     primary: "Faire une demande",
     secondary: "Découvrir nos services",
     mapLabel: "Les routes connectées de SINAPI : choisissez un service",
@@ -81,13 +86,17 @@ export const fr: Dict = {
     chaptersEyebrow: "Nos services",
     chaptersTitle: "Des services fiables, pour un quotidien simplifié.",
     chaptersIntro:
-      "Chaque service suit sa propre ligne. Suivez celle dont vous avez besoin — toutes ramènent à la même entreprise.",
+      "Chaque service suit sa propre ligne. Suivez celle dont vous avez besoin; toutes ramènent à la même entreprise.",
     whyEyebrow: "Pourquoi nous choisir",
-    whyTitle: "Notre priorité : vous offrir un service rapide, fiable et accessible, à tout moment.",
+    whyTitle:
+      "Notre priorité : vous offrir un service rapide, fiable et accessible, à tout moment.",
     why: [
       {
         title: "Disponibles 24h/24, 6j/7",
-        points: ["Nous répondons à vos demandes à tout moment.", "Idéal pour les urgences et les imprévus."],
+        points: [
+          "Nous répondons à vos demandes à tout moment.",
+          "Idéal pour les urgences et les imprévus.",
+        ],
       },
       {
         title: "Rapides et efficaces",
@@ -125,20 +134,24 @@ export const fr: Dict = {
     socialEyebrow: "Suivre SINAPI",
     socialTitle: "Actualités, offres et vie quotidienne aux guichets.",
     socialBody:
-      "Les promotions et annonces sont publiées sur les comptes officiels de SINAPI. Ouvrez-les directement — nous ne recopions pas les publications sur ce site.",
+      "Les promotions et annonces sont publiées sur les comptes officiels de SINAPI. Ouvrez-les directement. Nous ne recopions pas les publications sur ce site.",
     socialInstagram: "SINAPI sur Instagram",
     socialFacebook: "SINAPI sur Facebook",
     ctaTitle: "Dites-nous quelle route il vous faut.",
-    ctaBody: "Un seul formulaire rejoint la bonne équipe SINAPI. Ou appelez, ou écrivez sur WhatsApp.",
+    ctaBody:
+      "Un seul formulaire rejoint la bonne équipe SINAPI. Ou appelez, ou écrivez sur WhatsApp.",
   },
   services: {
     travel: {
       name: "Tours & Travel",
       short: "Voyage",
       tagline: "Votre assistant de voyage disponible à tout moment.",
-      summary: "Une agence de voyage aérien pour vos billets d'avion, avec une assistance à tout moment.",
+      summary:
+        "Une agence de voyage aérien pour vos billets d'avion, avec une assistance à tout moment.",
       body: "Sinapi Tours & Travel est l'agence de voyage aérien de l'entreprise. L'équipe vous aide à trouver et réserver vos billets d'avion et reste disponible dès que vous avez besoin d'assistance pour votre voyage.",
-      audience: ["Toute personne qui a besoin d'un billet d'avion, pour un voyage personnel ou professionnel."],
+      audience: [
+        "Toute personne qui a besoin d'un billet d'avion, pour un voyage personnel ou professionnel.",
+      ],
       offers: [
         "Réservation de billets d'avion via l'agence de voyage aérien",
         "Assistance voyage, disponible à tout moment",
@@ -153,7 +166,17 @@ export const fr: Dict = {
         "Assistance visa, hôtel ou assurance, le cas échéant",
       ],
       detailsLabel: "Destination et dates de voyage (facultatif)",
-      object: ["Carte d'embarquement", "De", "À", "Ici", "Votre prochaine destination", "Passager", "Vous", "Assistance", "À tout moment"],
+      object: [
+        "Carte d'embarquement",
+        "De",
+        "À",
+        "Ici",
+        "Votre prochaine destination",
+        "Passager",
+        "Vous",
+        "Assistance",
+        "À tout moment",
+      ],
     },
     logistics: {
       name: "Logistique",
@@ -168,36 +191,61 @@ export const fr: Dict = {
         "Statut officiel de la relation avec DHL et autorisation d'utiliser la marque DHL",
         "Agences SINAPI qui acceptent les envois",
         "Collecte ou réception de colis proposée ou non",
-        "Tarifs et suivi fournis par le transporteur — aucun outil de suivi n'est proposé sur ce site",
+        "Tarifs et suivi fournis par le transporteur; aucun outil de suivi n'est proposé sur ce site",
       ],
       detailsLabel: "Qu'envoyez-vous, et vers où ? (facultatif)",
-      object: ["Étiquette d'envoi", "Expéditeur", "Vous", "Via", "Point de services SINAPI", "Contenu", "Colis · Courriers", "Fragile"],
+      object: [
+        "Étiquette d'envoi",
+        "Expéditeur",
+        "Vous",
+        "Via",
+        "Point de services SINAPI",
+        "Contenu",
+        "Colis · Courriers",
+        "Fragile",
+      ],
     },
     finance: {
       name: "Services financiers",
       short: "Finance",
       tagline: "Le moyen simple, rapide et fiable pour faire vos transactions.",
-      summary: "Transfert d'argent et mobile banking — simple, rapide et fiable.",
+      summary: "Transfert d'argent et mobile banking : simple, rapide et fiable.",
       body: "SINAPI propose le transfert d'argent et le mobile banking : le moyen simple, rapide et fiable pour faire vos transactions, disponible 24h/24 selon le site actuel.",
-      audience: ["Toute personne qui doit envoyer ou recevoir de l'argent, ou utiliser le mobile banking."],
+      audience: [
+        "Toute personne qui doit envoyer ou recevoir de l'argent, ou utiliser le mobile banking.",
+      ],
       offers: ["Transfert d'argent", "Mobile banking", "Agent bancaire"],
-      proof: ["Le transfert d'argent est présenté comme disponible 24h/24 sur le site actuel de SINAPI."],
+      proof: [
+        "Le transfert d'argent est présenté comme disponible 24h/24 sur le site actuel de SINAPI.",
+      ],
       confirm: [
         "Licences et agréments réglementaires",
         "Frais, plafonds, et transferts nationaux, internationaux ou les deux",
       ],
       detailsLabel: "",
-      object: ["Registre", "Transfert d'argent", "Mobile banking", "Simple", "Rapide", "Fiable", "Guichet ouvert"],
+      object: [
+        "Registre",
+        "Transfert d'argent",
+        "Mobile banking",
+        "Simple",
+        "Rapide",
+        "Fiable",
+        "Guichet ouvert",
+      ],
     },
     telecom: {
       name: "Télécommunications",
       short: "Télécoms",
       tagline: "Grossiste des cartes de recharge, fournies en volume.",
       summary: "Vente en gros de cartes de recharge (unités).",
-      body: "SINAPI est grossiste des cartes de recharge — les unités — et les fournit en volume.",
-      audience: ["Détaillants, kiosques et revendeurs qui achètent des cartes de recharge en gros."],
+      body: "SINAPI est grossiste des cartes de recharge (unités), et les fournit en volume.",
+      audience: [
+        "Détaillants, kiosques et revendeurs qui achètent des cartes de recharge en gros.",
+      ],
       offers: ["Cartes de recharge en gros (unités)"],
-      proof: ["« Grossiste des cartes de recharge » figure parmi les services de SINAPI sur le site actuel."],
+      proof: [
+        "« Grossiste des cartes de recharge » figure parmi les services de SINAPI sur le site actuel.",
+      ],
       confirm: [
         "Opérateurs et réseaux fournis",
         "Quantités minimales et tarifs",
@@ -209,9 +257,9 @@ export const fr: Dict = {
     recruitment: {
       name: "Recrutement",
       short: "Recrutement",
-      tagline: "Sinapi Recruitment — le service de recrutement de l'entreprise.",
+      tagline: "Sinapi Recruitment, le service de recrutement de l'entreprise.",
       summary: "Sinapi Recruitment, le service de recrutement de l'entreprise.",
-      body: "Sinapi Recruitment figure parmi les services de l'entreprise sur le site actuel. Le détail de son fonctionnement n'a pas encore été publié — contactez l'équipe pour en savoir plus.",
+      body: "Sinapi Recruitment figure parmi les services de l'entreprise sur le site actuel. Le détail de son fonctionnement n'a pas encore été publié; contactez l'équipe pour en savoir plus.",
       audience: [],
       offers: ["Service de recrutement (détails à publier)"],
       proof: ["« Sinapi Recruitment » figure parmi les services de SINAPI sur le site actuel."],
@@ -222,7 +270,14 @@ export const fr: Dict = {
         "Licences ou agréments",
       ],
       detailsLabel: "Êtes-vous employeur ou candidat ? (facultatif)",
-      object: ["Dossier candidat", "Sinapi Recruitment", "Profil", "Expérience", "Références", "Confidentiel"],
+      object: [
+        "Dossier candidat",
+        "Sinapi Recruitment",
+        "Profil",
+        "Expérience",
+        "Références",
+        "Confidentiel",
+      ],
     },
   },
   servicePage: {
@@ -231,15 +286,25 @@ export const fr: Dict = {
     audienceTitle: "À qui s'adresse ce service",
     processTitle: "Comment commencer",
     process: [
-      { title: "Dites-nous votre besoin", body: "Envoyez le formulaire, appelez, ou écrivez sur WhatsApp." },
-      { title: "L'équipe vous répond", body: "Votre demande est transmise à l'équipe SINAPI en charge de ce service." },
-      { title: "Poursuivez avec SINAPI", body: "L'équipe vous indique la suite, en agence ou à distance." },
+      {
+        title: "Dites-nous votre besoin",
+        body: "Envoyez le formulaire, appelez, ou écrivez sur WhatsApp.",
+      },
+      {
+        title: "L'équipe vous répond",
+        body: "Votre demande est transmise à l'équipe SINAPI en charge de ce service.",
+      },
+      {
+        title: "Poursuivez avec SINAPI",
+        body: "L'équipe vous indique la suite, en agence ou à distance.",
+      },
     ],
     processNote: "Étapes détaillées propres à ce service",
     proofTitle: "Ce qui est vérifié",
     confirmTitle: "Informations encore à confirmer",
-    enquireTitle: "Demande —",
-    enquireBody: "Votre message s'ouvre dans WhatsApp, adressé à SINAPI. Aucune réservation ni paiement en ligne sur ce site.",
+    enquireTitle: "Demande :",
+    enquireBody:
+      "Votre message s'ouvre dans WhatsApp, adressé à SINAPI. Aucune réservation ni paiement en ligne sur ce site.",
     others: "Autres routes",
   },
   about: {
@@ -260,7 +325,8 @@ export const fr: Dict = {
     missionTitle: "Mission et vision",
     mission: "Énoncés de mission et de vision",
     otherTitle: "Également visible sur les supports de SINAPI",
-    other: "La vente en gros d'Eagle Mineral Water apparaît sur l'image de couverture mais ne fait pas partie des cinq services présentés ici",
+    other:
+      "La vente en gros d'Eagle Mineral Water apparaît sur l'image de couverture mais ne fait pas partie des cinq services présentés ici",
     hours: "Jours d'ouverture : le site indique 6j/7, l'image de couverture indique 7j/7",
   },
   network: {
@@ -291,7 +357,7 @@ export const fr: Dict = {
   contact: {
     eyebrow: "Contact",
     title: "Dites-nous quelle route il vous faut.",
-    lead: "Choisissez un service et écrivez-nous. Votre message s'ouvre dans WhatsApp, adressé à SINAPI — rien n'est réservé ni payé sur ce site.",
+    lead: "Choisissez un service et écrivez-nous. Votre message s'ouvre dans WhatsApp, adressé à SINAPI. Rien n'est réservé ni payé sur ce site.",
     direct: "Nous joindre directement",
   },
   form: {
@@ -306,10 +372,12 @@ export const fr: Dict = {
     submit: "Envoyer sur WhatsApp",
     sending: "Envoi…",
     successTitle: "Votre message est prêt dans WhatsApp",
-    success: "WhatsApp s'est ouvert avec votre demande adressée à SINAPI. Appuyez sur envoyer pour la transmettre.",
+    success:
+      "WhatsApp s'est ouvert avec votre demande adressée à SINAPI. Appuyez sur envoyer pour la transmettre.",
     openAgain: "Rouvrir WhatsApp",
     another: "Envoyer une autre demande",
-    failure: "Votre message n'a pas pu être envoyé. Rien n'est perdu — réessayez, ou contactez-nous par téléphone ou WhatsApp.",
+    failure:
+      "Votre message n'a pas pu être envoyé. Rien n'est perdu. Réessayez, ou contactez-nous par téléphone ou WhatsApp.",
     errorsSummary: "Veuillez corriger les champs signalés.",
     errors: {
       service: "Choisissez un service.",

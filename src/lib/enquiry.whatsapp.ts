@@ -14,7 +14,7 @@ export interface WhatsAppEnquiry {
 /** The enquiry as the text SINAPI receives on WhatsApp: empty optional lines are left out. */
 export function enquiryText(e: WhatsAppEnquiry): string {
   const lines = [
-    `SINAPI — ${e.serviceName}`,
+    `SINAPI: ${e.serviceName}`,
     e.name.trim(),
     e.email.trim(),
     e.phone.trim(),
