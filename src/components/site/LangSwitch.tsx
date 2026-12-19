@@ -6,7 +6,7 @@ import { chooseLang, useLang, useT } from "@/content";
 import type { Lang } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-const LANGS: readonly Lang[] = ["en", "fr"];
+const LANGS: readonly Lang[] = ["fr", "en"];
 
 /** A small physical toggle: recessed track, raised thumb. */
 export function LangSwitch({ tone = "light", id }: { tone?: "light" | "deep"; id: string }) {
