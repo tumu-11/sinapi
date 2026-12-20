@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 
 import { en, type Dict } from "./en";
 import { fr } from "./fr";
-import type { Lang } from "./site";
+import { serviceBySlug, type Lang } from "./site";
 
 export type { Dict };
 
@@ -46,7 +46,18 @@ export function useT(): Dict {
 
 /** For head(): the root match carries the language. */
 export function langOfMatches(matches: ReadonlyArray<{ loaderData?: unknown }>): Lang {
-  return toLang(matches[0]?.loaderData);
+  return chosen ?? toLang(matches[0]?.loaderData);
+}
+
+/** Tab title of a page in a given language, for the moment the visitor switches. */
+export function titleFor(lang: Lang, pathname: string): string {
+  const t = dict(lang);
+  const slug = /^\/services\/([^/]+)/.exec(pathname)?.[1];
+  const service = slug ? serviceBySlug(slug) : undefined;
+  if (service) return `${t.services[service.key].name} | SINAPI Company`;
+  const key = pathname.split("/")[1] ?? "";
+  const page = (["about", "services", "network", "partners", "contact"] as const).find((k) => k === key) ?? "home";
+  return t.meta[page].title;
 }
 
 type PageKey = "home" | "about" | "services" | "network" | "partners" | "contact";

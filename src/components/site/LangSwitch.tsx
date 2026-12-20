@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { flushSync } from "react-dom";
 
-import { chooseLang, useLang, useT } from "@/content";
+import { chooseLang, titleFor, useLang, useT } from "@/content";
 import type { Lang } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -19,20 +19,17 @@ export function LangSwitch({ tone = "light", id }: { tone?: "light" | "deep"; id
     document.cookie = `sinapi_lang=${next}; path=/; max-age=31536000; samesite=lax`;
     // Swap every text in one frame and cross-fade the page; no reload, scroll position and forms are kept.
     const apply = () => {
+      const y = window.scrollY;
       flushSync(() => chooseLang(next));
       document.documentElement.lang = next;
+      // Texts change length; keep the visitor where they were reading.
+      window.scrollTo({ top: y, behavior: "instant" });
     };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still && "startViewTransition" in document) document.startViewTransition(apply);
     else apply();
-    // Reload the saved language so page titles follow, and keep the visitor where they were reading.
-    const y = window.scrollY;
-    const stay = () => window.scrollTo({ top: y, behavior: "instant" });
-    const off = router.subscribe("onRendered", () => {
-      off();
-      stay();
-    });
-    void router.invalidate().then(stay);
+    // Nothing is reloaded, so the visitor stays where they were reading; the tab title follows here.
+    document.title = titleFor(next, router.state.location.pathname);
   }
 
   return (
