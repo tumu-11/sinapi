@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
-import wing from "@/assets/art-wing.jpg.asset.json";
+import wing from "@/assets/art-wing.jpg";
 import { BankList } from "@/components/site/BankList";
 import { Confirm } from "@/components/site/Confirm";
 import { PageHero, Section } from "@/components/site/PageHero";
@@ -23,7 +23,7 @@ function Partners() {
       {/* Illustrative picture, not a partner's aircraft: no livery or logo is shown. */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <figure className="enter group relative overflow-hidden rounded-2xl shadow-paper" style={{ "--d": "180ms" } as CSSProperties}>
-          <img src={wing.url} alt="" width={1600} height={900} decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 sm:aspect-[21/8]" />
+          <img src={wing} alt="" width={1600} height={900} decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 sm:aspect-[21/8]" />
           <span aria-hidden="true" className="bg-rainbow absolute inset-x-0 bottom-0 h-2" />
         </figure>
       </div>

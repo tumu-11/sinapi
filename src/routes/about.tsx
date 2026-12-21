@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import aboutCall from "@/assets/photo-about-call.jpg.asset.json";
-import aboutCards from "@/assets/photo-about-cards.jpg.asset.json";
-import aboutDesk from "@/assets/photo-about-desk.jpg.asset.json";
+import aboutCall from "@/assets/photo-about-call.jpg";
+import aboutCards from "@/assets/photo-about-cards.jpg";
+import aboutDesk from "@/assets/photo-about-desk.jpg";
 import { Confirm } from "@/components/site/Confirm";
 import { FactsBoard } from "@/components/site/FactsBoard";
 import { PageHero, Section } from "@/components/site/PageHero";
@@ -38,9 +38,9 @@ function About() {
           </Link>
         </div>
         <div className="relative hidden min-h-96 lg:col-span-5 lg:block">
-          <PhotoPrint src={aboutDesk.url} alt="SINAPI" eager className="absolute left-4 top-0 w-60 -rotate-3" />
-          <PhotoPrint src={aboutCall.url} alt="SINAPI" eager className="absolute right-0 top-28 w-48 rotate-3" />
-          <PhotoPrint src={aboutCards.url} alt="SINAPI" eager className="absolute bottom-0 left-16 w-44 -rotate-1" />
+          <PhotoPrint src={aboutDesk} alt="SINAPI" eager className="absolute left-4 top-0 w-60 -rotate-3" />
+          <PhotoPrint src={aboutCall} alt="SINAPI" eager className="absolute right-0 top-28 w-48 rotate-3" />
+          <PhotoPrint src={aboutCards} alt="SINAPI" eager className="absolute bottom-0 left-16 w-44 -rotate-1" />
         </div>
       </Section>
 

@@ -326,7 +326,6 @@ export const en = {
     headOffice: "Head office",
     branchesTitle: "Branches",
     branches: "Names, addresses and opening hours of the 13 branches",
-    country: "City and country to display with the address (the phone prefix +257 is Burundi's)",
     servicesPerBranch: "Which services are available at each branch",
     partnersLink: "See our partners",
   },

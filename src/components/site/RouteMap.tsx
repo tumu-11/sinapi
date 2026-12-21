@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useState, type CSSProperties, type PointerEvent } from "react";
 
-import logo from "@/assets/sinapi-logo.png.asset.json";
+import logo from "@/assets/sinapi-logo.png";
 import { useT } from "@/content";
 import { SERVICES, serviceByKey, type ServiceKey } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -102,7 +102,7 @@ export function RouteMap() {
           className="surface-paper absolute left-1/2 top-1/2 flex w-[25%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full px-[2.5%] py-[1.5%]"
           title={t.hero.hub}
         >
-          <img src={logo.url} alt="SINAPI Company" width={425} height={190} className="h-auto w-full" />
+          <img src={logo} alt="SINAPI Company" width={425} height={190} className="h-auto w-full" />
         </div>
 
         <motion.div className="absolute inset-0" style={{ x: labelX, y: labelY }}>

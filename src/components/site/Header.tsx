@@ -4,7 +4,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 
-import logo from "@/assets/sinapi-logo.png.asset.json";
+import logo from "@/assets/sinapi-logo.png";
 import { useT } from "@/content";
 import { CONTACT, SERVICES } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,7 @@ export function Header() {
       </a>
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex min-h-11 shrink-0 items-center" aria-label={t.meta.site}>
-          <img src={logo.url} alt="SINAPI Company" width={425} height={190} className="h-11 w-auto" />
+          <img src={logo} alt="SINAPI Company" width={425} height={190} className="h-11 w-auto" />
         </Link>
 
         <nav aria-label={t.nav.main} className="hidden lg:block">

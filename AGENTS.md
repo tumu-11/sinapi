@@ -34,3 +34,4 @@ use the editor.
 - The visitor's language is a cookie read by the root route loader (`src/lib/lang.functions.ts`), so pages are server-rendered in the right language. Why: no hydration mismatch, localized head().
 - Service identity (slug, route colour, photo) lives in `src/content/site.ts`; set `--route` on a wrapper and use `bg-route`/`border-route`. Why: one source for the five route colours.
 - Animation: Motion (`motion/react`) for interactive/stateful motion; CSS keyframes in `src/styles.css` for entrance, SVG line drawing and the preloader so content renders without JS. No other animation library.
+- Images are real files in `src/assets`, imported directly (`import x from "@/assets/x.jpg"`), not `.asset.json` pointers. Why: the owner wants every image stored in the project.

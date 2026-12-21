@@ -69,6 +69,8 @@ export function Footer() {
                   {CONTACT.address[0]}
                   <br />
                   {CONTACT.address[1]}
+                  <br />
+                  {CONTACT.city}
                 </span>
               </a>
             </li>

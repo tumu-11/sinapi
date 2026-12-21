@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import logo from "@/assets/sinapi-logo.png.asset.json";
+import logo from "@/assets/sinapi-logo.png";
 import { SERVICES } from "@/content/site";
 
 /** Inline, before first paint: run the intro on every full page load, never with reduced motion. */
@@ -56,7 +56,7 @@ export function Preloader() {
         </svg>
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <div className="preloader-mark rounded-full bg-card px-7 py-4 shadow-paper">
-            <img src={logo.url} alt="" width={425} height={190} className="h-14 w-auto sm:h-16" />
+            <img src={logo} alt="" width={425} height={190} className="h-14 w-auto sm:h-16" />
           </div>
           <div className="mx-auto mt-5 h-1 w-40 overflow-hidden rounded-full bg-deep-foreground/20">
             <div className="preloader-bar bg-rainbow size-full" />

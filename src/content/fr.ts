@@ -336,7 +336,6 @@ export const fr: Dict = {
     headOffice: "Siège",
     branchesTitle: "Agences",
     branches: "Noms, adresses et horaires des 13 branches",
-    country: "Ville et pays à afficher avec l'adresse (l'indicatif +257 est celui du Burundi)",
     servicesPerBranch: "Services disponibles dans chaque agence",
     partnersLink: "Voir nos partenaires",
   },

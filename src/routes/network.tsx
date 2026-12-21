@@ -23,9 +23,6 @@ function Network() {
           <div className="mt-6">
             <ContactDetails />
           </div>
-          <div className="mt-4">
-            <Confirm block>{n.country}</Confirm>
-          </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <h2 className="text-4xl">{n.branchesTitle}</h2>

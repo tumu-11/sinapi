@@ -37,6 +37,7 @@ export function ContactDetails() {
             <span className="eyebrow block text-muted-foreground">{t.common.address}</span>
             <span className="font-semibold">{CONTACT.address[0]}</span>
             <span className="block text-muted-foreground">{CONTACT.address[1]}</span>
+            <span className="block font-semibold">{CONTACT.city}</span>
             <span className="text-sm underline underline-offset-4">{t.common.openMap}</span>
           </span>
         </a>

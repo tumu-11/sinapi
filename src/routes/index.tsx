@@ -3,8 +3,8 @@ import { ArrowRight, ArrowUpRight, Facebook, Instagram, Phone } from "lucide-rea
 import { motion } from "motion/react";
 import type { CSSProperties } from "react";
 
-import aboutDesk from "@/assets/photo-about-desk.jpg.asset.json";
-import counter from "@/assets/photo-counter.jpg.asset.json";
+import aboutDesk from "@/assets/photo-about-desk.jpg";
+import counter from "@/assets/photo-counter.jpg";
 import { FactsBoard } from "@/components/site/FactsBoard";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { Magnetic } from "@/components/site/Magnetic";
@@ -156,8 +156,8 @@ function Home() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <div className="relative mt-10 hidden h-56 sm:block">
-            <PhotoPrint src={aboutDesk.url} alt="SINAPI" className="bob absolute left-0 top-0 -rotate-3" />
-            <PhotoPrint src={counter.url} alt="SINAPI" className="bob absolute left-44 top-6 rotate-2 [animation-delay:-3s]" />
+            <PhotoPrint src={aboutDesk} alt="SINAPI" className="bob absolute left-0 top-0 -rotate-3" />
+            <PhotoPrint src={counter} alt="SINAPI" className="bob absolute left-44 top-6 rotate-2 [animation-delay:-3s]" />
           </div>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
