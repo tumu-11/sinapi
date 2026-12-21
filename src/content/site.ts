@@ -14,6 +14,16 @@ import logo2 from "@/assets/partner-kenya-airways.png";
 import logo3 from "@/assets/partner-brussels-airlines.png";
 import logo4 from "@/assets/partner-ethiopian-airlines.png";
 import logo5 from "@/assets/partner-air-tanzania.png";
+import ecoCashLogo from "@/assets/bank-ecocash.png";
+import ibbLogo from "@/assets/bank-ibb-mobile-plus.png";
+import bcbLogo from "@/assets/bank-bcb.png";
+import bancobuLogo from "@/assets/bank-bancobu-enoti.png";
+import helaLogo from "@/assets/bank-hela.png";
+import xpressPointLogo from "@/assets/bank-xpress-point.png";
+import finBankLogo from "@/assets/bank-finbank.png";
+import crdbLogo from "@/assets/bank-crdb.svg";
+import kcbLogo from "@/assets/bank-kcb.png";
+import niAkaravyoLogo from "@/assets/bank-ni-akaravyo.jpg";
 
 export type Lang = "en" | "fr";
 export type ServiceKey = "travel" | "logistics" | "finance" | "telecom" | "recruitment";
@@ -77,15 +87,15 @@ export const PARTNERS = [
 
 /** Banks and mobile-money services SINAPI serves as an agent (supplied by SINAPI, Dec 2026). */
 export const BANKS = [
-  "EcoCash",
-  "IBB Mobile+",
-  "BCB",
-  "Bancobu eNoti",
-  "Lumicash",
-  "Helá Credit Union",
-  "Xpress Point",
-  "FinBank",
-  "CRDB Bank",
-  "KCB",
-  "Ni Akaravyo",
+  { name: "EcoCash", logo: ecoCashLogo },
+  { name: "IBB Mobile+", logo: ibbLogo },
+  { name: "BCB", logo: bcbLogo },
+  { name: "Bancobu eNoti", logo: bancobuLogo },
+  { name: "Lumicash" },
+  { name: "Helá Credit Union", logo: helaLogo },
+  { name: "Xpress Point", logo: xpressPointLogo },
+  { name: "FinBank", logo: finBankLogo },
+  { name: "CRDB Bank", logo: crdbLogo },
+  { name: "KCB", logo: kcbLogo },
+  { name: "Ni Akaravyo", logo: niAkaravyoLogo },
 ] as const;
