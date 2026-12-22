@@ -340,7 +340,6 @@ export const en = {
     confirm: [
       "Nature of each relationship (accreditation, agency, reseller…)",
       "Full list of the 20+ partners, including telecom partners",
-      "Logo files for the agent-banking partners",
     ],
   },
   contact: {

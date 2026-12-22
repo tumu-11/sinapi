@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { useT } from "@/content";
 import { BANKS, SERVICES } from "@/content/site";
 
-/** Banks and mobile-money services SINAPI serves as an agent (list supplied by SINAPI). Names only. */
+/** Banks and mobile-money services SINAPI serves as an agent (list supplied by SINAPI), each with its logo and name. */
 export function BankList() {
   const t = useT();
   return (
@@ -15,22 +15,21 @@ export function BankList() {
           <li
             key={bank.name}
             style={{ "--route": SERVICES[i % SERVICES.length]?.color ?? "var(--primary)" } as CSSProperties}
-            className="surface-paper card-live group relative flex min-h-20 items-center overflow-hidden rounded-lg py-3 pl-6 pr-3"
+            className="card-live group relative flex flex-col overflow-hidden rounded-lg border border-foreground/10 bg-plate shadow-paper"
           >
-            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-route transition-[width] duration-300 ease-out group-hover:w-3" />
-            {"logo" in bank ? (
+            <span className="flex h-24 items-center justify-center px-4 py-3 sm:h-28">
               <img
                 src={bank.logo}
-                alt={bank.name}
-                width={240}
-                height={120}
+                alt=""
+                width={bank.width}
+                height={bank.height}
                 loading="lazy"
                 decoding="async"
-                className="max-h-12 w-auto max-w-full object-contain"
+                className="max-h-full w-auto max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-110"
               />
-            ) : (
-              <span className="min-w-0 break-words font-display text-lg leading-tight tracking-tight sm:text-xl">{bank.name}</span>
-            )}
+            </span>
+            <span className="border-t border-foreground/10 px-3 py-2 text-center text-sm font-semibold leading-tight text-foreground">{bank.name}</span>
+            <span aria-hidden="true" className="h-1.5 origin-left scale-x-30 bg-route transition-transform duration-500 ease-out group-hover:scale-x-100" />
           </li>
         ))}
       </ul>

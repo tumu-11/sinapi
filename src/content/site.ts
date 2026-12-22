@@ -24,6 +24,17 @@ import finBankLogo from "@/assets/bank-finbank.png";
 import crdbLogo from "@/assets/bank-crdb.svg";
 import kcbLogo from "@/assets/bank-kcb.png";
 import niAkaravyoLogo from "@/assets/bank-ni-akaravyo.jpg";
+import bankEcocash from "@/assets/bank-ecocash.png";
+import bankIbb from "@/assets/bank-ibb-mobile-plus.png";
+import bankBcb from "@/assets/bank-bcb.png";
+import bankEnoti from "@/assets/bank-bancobu-enoti.png";
+import bankLumicash from "@/assets/bank-lumicash.png";
+import bankHela from "@/assets/bank-hela.png";
+import bankXpress from "@/assets/bank-xpress-point.png";
+import bankFinbank from "@/assets/bank-finbank.png";
+import bankCrdb from "@/assets/bank-crdb.svg";
+import bankKcb from "@/assets/bank-kcb.png";
+import bankAkaravyo from "@/assets/bank-ni-akaravyo.jpg";
 
 export type Lang = "en" | "fr";
 export type ServiceKey = "travel" | "logistics" | "finance" | "telecom" | "recruitment";
@@ -85,17 +96,17 @@ export const PARTNERS = [
   { name: "Air Tanzania", logo: logo5, width: 390, height: 120 },
 ] as const;
 
-/** Banks and mobile-money services SINAPI serves as an agent (supplied by SINAPI, Dec 2026). */
+/** Banks and mobile-money services SINAPI serves as an agent (list supplied by SINAPI, Dec 2026), with each one's own logo. */
 export const BANKS = [
-  { name: "EcoCash", logo: ecoCashLogo },
-  { name: "IBB Mobile+", logo: ibbLogo },
-  { name: "BCB", logo: bcbLogo },
-  { name: "Bancobu eNoti", logo: bancobuLogo },
-  { name: "Lumicash" },
-  { name: "Helá Credit Union", logo: helaLogo },
-  { name: "Xpress Point", logo: xpressPointLogo },
-  { name: "FinBank", logo: finBankLogo },
-  { name: "CRDB Bank", logo: crdbLogo },
-  { name: "KCB", logo: kcbLogo },
-  { name: "Ni Akaravyo", logo: niAkaravyoLogo },
+  { name: "EcoCash", logo: bankEcocash, width: 640, height: 183 },
+  { name: "IBB Mobile+", logo: bankIbb, width: 304, height: 224 },
+  { name: "BCB", logo: bankBcb, width: 360, height: 352 },
+  { name: "Bancobu eNoti", logo: bankEnoti, width: 527, height: 215 },
+  { name: "Lumicash", logo: bankLumicash, width: 512, height: 376 },
+  { name: "Helá Credit Union", logo: bankHela, width: 640, height: 283 },
+  { name: "Xpress Point", logo: bankXpress, width: 181, height: 105 },
+  { name: "FinBank", logo: bankFinbank, width: 259, height: 150 },
+  { name: "CRDB Bank", logo: bankCrdb, width: 341, height: 130 },
+  { name: "KCB", logo: bankKcb, width: 406, height: 194 },
+  { name: "Ni Akaravyo", logo: bankAkaravyo, width: 225, height: 101 },
 ] as const;

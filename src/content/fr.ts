@@ -350,7 +350,6 @@ export const fr: Dict = {
     confirm: [
       "Nature de chaque relation (accréditation, agence, revendeur…)",
       "Liste complète des 20+ partenaires, y compris télécoms",
-      "Fichiers des logos des partenaires bancaires",
     ],
   },
   contact: {
